@@ -1,0 +1,14 @@
+{
+  "workflows": [
+    {"n": "01", "title": "First 15 seconds", "file": "workflows/01-first-15s.md", "goal": "Run one complete chain without a blank canvas.", "status": "source-checked"},
+    {"n": "02", "title": "9/25-grid storyboard", "file": "workflows/02-grid-storyboard.md", "goal": "Explore shots cheaply, promote only the keepers.", "status": "source-checked"},
+    {"n": "03", "title": "Character consistency", "file": "workflows/03-character-consistency.md", "goal": "Make the character an upstream asset, not a prompt.", "status": "source-checked"},
+    {"n": "04", "title": "Upstream edits", "file": "workflows/04-upstream-change.md", "goal": "Change one line without re-rendering the film.", "status": "source-checked"},
+    {"n": "05", "title": "15s product ad", "file": "workflows/05-product-ad.md", "goal": "Hook, proof and CTA in fifteen seconds.", "status": "source-checked"},
+    {"n": "06", "title": "Talking head", "file": "workflows/06-talking-head.md", "goal": "Voice, lip-sync and captions that agree.", "status": "source-checked"},
+    {"n": "07", "title": "Short-drama batch", "file": "workflows/07-short-drama-batch.md", "goal": "Batch through an agent with a QC gate.", "status": "source-checked"},
+    {"n": "08", "title": "Style jump", "file": "workflows/08-style-jump.md", "goal": "Two branches, one film, a deliberate cut.", "status": "source-checked"},
+    {"n": "09", "title": "In-canvas rough cut", "file": "workflows/09-in-canvas-edit.md", "goal": "Trim the drift before exporting.", "status": "source-checked"},
+    {"n": "10", "title": "Credit control", "file": "workflows/10-credit-control.md", "goal": "Measure cost per usable second.", "status": "source-checked"}
+  ]
+}

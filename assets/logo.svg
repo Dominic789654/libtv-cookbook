@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="LibTV Cookbook">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7a45"/>
+      <stop offset="100%" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0d1117" stroke="#2a3547" stroke-width="2"/>
+  <rect x="18" y="18" width="92" height="92" rx="20" fill="url(#g)" opacity="0.14"/>
+  <circle cx="40" cy="44" r="7" fill="#ff9a6b"/>
+  <circle cx="88" cy="40" r="5" fill="#a78bfa"/>
+  <circle cx="44" cy="88" r="5" fill="#a78bfa"/>
+  <circle cx="88" cy="86" r="8" fill="#ff9a6b"/>
+  <path d="M40 44 L88 40 M40 44 L44 88 M88 40 L88 86 M44 88 L88 86" stroke="#c9b8ff" stroke-width="2" opacity="0.7"/>
+  <path d="M56 56 L76 64 L56 72 Z" fill="#fff"/>
+</svg>

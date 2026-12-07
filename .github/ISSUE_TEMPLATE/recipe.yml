@@ -1,0 +1,55 @@
+name: Recipe proposal
+description: Propose a LibTV recipe or a correction
+title: "Recipe: <name>"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [CONTRIBUTING.md](https://github.com/Dominic789654/libtv-cookbook/blob/main/CONTRIBUTING.md) first.
+        A recipe must be rebuildable by someone else.
+  - type: input
+    id: name
+    attributes:
+      label: Recipe name
+      placeholder: 15s product ad with a locked packshot
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Verification status
+      options:
+        - source-checked (reconstructed from public docs)
+        - hands-on (I ran it; details below)
+        - community (third-party resource)
+    validations:
+      required: true
+  - type: textarea
+    id: graph
+    attributes:
+      label: Node graph
+      description: Text tree or screenshot. Include node types and edges.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and pass criteria
+      description: Numbered steps; what must be true before moving on.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (hands-on only)
+      description: Date, LibTV version, credits spent, retries, what broke. Do not mark hands-on without this.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I did not include copyrighted film/TV clips or source lists.
+          required: true
+        - label: I agree documentation is CC0 and code is MIT.
+          required: true
