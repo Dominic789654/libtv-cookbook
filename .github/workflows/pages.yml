@@ -6,6 +6,8 @@ on:
     paths:
       - "data/**"
       - "site/**"
+      - "import/**"
+      - "tools/**"
       - "README.md"
       - "README.zh-CN.md"
       - "docs/**"

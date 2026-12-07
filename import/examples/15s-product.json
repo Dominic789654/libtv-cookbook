@@ -1,0 +1,33 @@
+{
+  "title": "15s product launch",
+  "goal": "Hook → one proof point → CTA in 15 seconds",
+  "duration": 15,
+  "aspect": "9:16",
+  "style": "clean tech, blue-violet, soft rim light",
+  "characters": ["product packshot (pack.png)"],
+  "shots": [
+    {"id": "s1", "sec": 3, "framing": "macro close-up", "action": "the product wakes up, a light runs along its edge"},
+    {"id": "s2", "sec": 4, "framing": "medium", "action": "a hand uses the product; the benefit is visible"},
+    {"id": "s3", "sec": 4, "framing": "wide", "action": "the product in context, clean background"},
+    {"id": "s4", "sec": 4, "framing": "end card", "action": "brand, offer, QR"}
+  ],
+  "nodes": [
+    {"id": "n1", "type": "text", "role": "brief: audience, benefit, objection, CTA"},
+    {"id": "n2", "type": "script", "role": "3 beats mapped to 15s"},
+    {"id": "n3", "type": "image", "role": "product asset + 4 keyframes"},
+    {"id": "n4", "type": "video", "role": "animate s1 and s2 only"},
+    {"id": "n5", "type": "audio", "role": "VO + SFX + music"},
+    {"id": "n6", "type": "edit", "role": "captions, end card, 9:16 master"}
+  ],
+  "edges": [["n1", "n2"], ["n2", "n3"], ["n3", "n4"], ["n2", "n5"], ["n4", "n6"], ["n5", "n6"]],
+  "prompts": {
+    "image": "macro close-up of {{product}}, edge light running along the shell, dark blue-violet background, shallow depth of field, consistent with the attached packshot",
+    "video": "slow push-in, one light sweep, no camera shake, keep the label identical to the reference"
+  },
+  "checkpoints": [
+    "approve all four keyframes before any video generation",
+    "product label readable at phone size",
+    "CTA held for at least 2 seconds"
+  ],
+  "notes": ["text and QR are added in the editor, not generated"]
+}

@@ -17,6 +17,24 @@ LibTV is LiblibAI's AI video platform built on an infinite canvas and node workf
 >
 > **No recipe is marked `hands-on` yet.** If you run one, open a PR with your version, credits spent, and what broke.
 
+## What this collects
+
+- **Tutorials** from Bilibili, Zhihu, WeChat, blogs and CSDN — each labeled by platform, level and topic.
+- **Demos** worth watching, with the reason each one is useful.
+- **Importable recipes** — one JSON file that becomes a paste-ready prompt for LibTV Agent or OpenClaw + `libtv-skills`.
+
+This is not another link dump: every tutorial says what it covers, every demo says what to learn, and every recipe can be rebuilt.
+
+## Import in 30 seconds
+
+```bash
+python3 tools/libtv_import.py import/examples/15s-product.json --format prompt
+```
+
+Paste the output into LibTV Agent (or OpenClaw with the official skill). It builds the nodes and stops before spending video credits.
+
+[How import works](./import/README.md) · [Tutorials](https://dominic789654.github.io/libtv-cookbook/tutorials.html) · [Demos](https://dominic789654.github.io/libtv-cookbook/demos.html)
+
 ## Why this exists
 
 Most LibTV tutorials stop at “register → click a template → generate”. The hard parts are elsewhere:

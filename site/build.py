@@ -4,11 +4,16 @@ import html
 import json
 import pathlib
 import shutil
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import libtv_import  # noqa: E402
 DIST = ROOT / "site" / "dist"
 ENTRIES = json.loads((ROOT / "data" / "entries.json").read_text(encoding="utf-8"))["entries"]
 WORKFLOWS = json.loads((ROOT / "data" / "workflows.json").read_text(encoding="utf-8"))["workflows"]
+TUTORIALS = json.loads((ROOT / "data" / "tutorials.json").read_text(encoding="utf-8"))["items"]
+DEMOS = json.loads((ROOT / "data" / "demos.json").read_text(encoding="utf-8"))["items"]
 
 BASE = "https://dominic789654.github.io/libtv-cookbook"
 REPO = "https://github.com/Dominic789654/libtv-cookbook"
@@ -49,6 +54,9 @@ def page(title, body, desc, canonical):
   <a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo.svg" alt=""> LibTV Cookbook</a>
   <nav>
     <button class="btn ghost" data-search>Search <span style="color:#66707d">/</span></button>
+    <a class="btn ghost" href="{BASE}/tutorials.html">Tutorials</a>
+    <a class="btn ghost" href="{BASE}/demos.html">Demos</a>
+    <a class="btn ghost" href="{BASE}/import.html">Import</a>
     <a class="btn" href="{REPO}" target="_blank" rel="noopener">GitHub</a>
     <a class="btn primary" href="{REPO}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
   </nav>
@@ -70,6 +78,20 @@ def workflow_card(w):
             f'<span class="num">RECIPE {w["n"]}</span><span class="n">{esc(w["title"])}</span>'
             f'<span class="meta">{esc(w["goal"])}</span>'
             f'<span class="status {esc(w["status"])}">{esc(w["status"])}</span></a>')
+
+
+def tutorial_card(t):
+    return (f'<a class="card" href="{esc(t["url"])}" target="_blank" rel="noopener">'
+            f'<span class="n">{esc(t["title"])}</span>'
+            f'<span class="meta">{esc(t["platform"])} · {esc(t["type"])} · {esc(t["level"])}</span>'
+            f'<span class="zh">{esc(t.get("desc_zh", ""))}</span></a>')
+
+
+def demo_card(d):
+    return (f'<a class="card" href="{esc(d["url"])}" target="_blank" rel="noopener">'
+            f'<span class="n">{esc(d["title"])}</span>'
+            f'<span class="meta">{esc(d["source"])}</span>'
+            f'<span class="zh">{esc(d["why"])}</span></a>')
 
 
 def entry_html(e):
@@ -107,6 +129,12 @@ def build():
     for w in WORKFLOWS:
         search.append([f'Recipe {w["n"]}: {w["title"]}', f'{REPO}/blob/main/{w["file"]}',
                        w["goal"], "Recipe", (w["title"] + " " + w["goal"]).lower()])
+    for t in TUTORIALS:
+        search.append([t["title"], t["url"], t["desc"][:160], f'Tutorial · {t["platform"]}',
+                       (t["title"] + " " + t["desc"] + " " + t.get("desc_zh", "") + " " + " ".join(t.get("topics", []))).lower()])
+    for d in DEMOS:
+        search.append([d["title"], d["url"], d["what"][:160], 'Demo · ' + d["source"],
+                       (d["title"] + " " + d["what"] + " " + d["why"]).lower()])
     (DIST / "assets" / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     cat_counts = {k: sum(1 for e in ENTRIES if e["category"] == k) for k in CATS}
@@ -127,6 +155,7 @@ def build():
     start_cards = "".join(
         f'<a class="card" href="{REPO}/blob/main/{f}" target="_blank" rel="noopener"><span class="n">{esc(t)}</span>'
         f'<span class="meta">{esc(d)}</span></a>' for t, f, d in start)
+    featured_tutorials = "".join(tutorial_card(t) for t in TUTORIALS[:6])
 
     body = f"""<main class="wrap">
 <section class="hero">
@@ -139,7 +168,22 @@ def build():
     <div class="stat"><b>{len(CASES)}</b><span>case reconstructions</span></div>
     <div class="stat"><b>0</b><span>hands-on (yet)</span></div>
   </div>
-  <div class="search"><input id="hero-q" placeholder="Search recipes, prompts, alternatives…" autocomplete="off"><button class="btn primary" data-search>Search</button></div>
+  <div class="search"><input id="hero-q" placeholder="Search tutorials, demos, recipes, prompts…" autocomplete="off"><button class="btn primary" data-search>Search</button></div>
+</section>
+
+<section class="section">
+  <h2>Tutorials & demos</h2>
+  <p class="sub">Scattered across Bilibili, Zhihu, WeChat, blogs and CSDN. We collect the useful ones, label the level, and keep the link.</p>
+  <div class="grid">{featured_tutorials}</div>
+  <div style="margin-top:12px"><a class="btn" href="{BASE}/tutorials.html">All {len(TUTORIALS)} tutorials</a> <a class="btn ghost" href="{BASE}/demos.html">Good demos →</a></div>
+</section>
+
+<section class="section">
+  <div class="note">
+    <b>Import in 30 seconds.</b> A recipe is one JSON file. Generate a paste-ready prompt, hand it to LibTV Agent / OpenClaw + <code>libtv-skills</code>, and it builds the nodes — then stops before spending video credits.
+    <div class="pre">python3 tools/libtv_import.py import/examples/15s-product.json --format prompt</div>
+    <a class="btn" href="{BASE}/import.html">How import works</a>
+  </div>
 </section>
 
 <section class="section"><h2>Start here</h2><p class="sub">The four pages that answer most first questions.</p>
@@ -164,6 +208,52 @@ def build():
         "Reproducible LibTV recipes: node graphs, prompts, model notes, failure modes. Unofficial community cookbook.",
         BASE + "/"), encoding="utf-8")
 
+    # Tutorials page
+    trows = "".join(
+        f'<div class="entry trow" data-platform="{esc(t["platform"])}" data-level="{esc(t["level"])}" '
+        f'data-text="{(t["title"] + " " + t["desc"] + " " + t.get("desc_zh", "") + " " + " ".join(t.get("topics", []))).lower()}">'
+        f'<div class="row"><a class="name" href="{esc(t["url"])}" target="_blank" rel="noopener">{esc(t["title"])}</a>'
+        f'<span class="status community">{esc(t["platform"])}</span>'
+        f'<span class="host">{esc(t["type"])} · {esc(t["level"])}</span></div>'
+        f'<p>{esc(t["desc"])}</p><p class="zh">{esc(t.get("desc_zh", ""))}</p></div>'
+        for t in TUTORIALS)
+    tbody = f"""<main class="wrap"><div class="cat-head">
+  <div class="crumb"><a href="{BASE}/">Home</a> / Tutorials</div>
+  <h1>Tutorials</h1><div class="meta">{len(TUTORIALS)} links from Bilibili, Zhihu, WeChat, blogs and CSDN · checked 2026-12-08</div>
+  <div class="tools"><input class="filter" id="tfilter" placeholder="Filter by topic, platform, level…"><span class="host"><b id="tshown">{len(TUTORIALS)}</b> shown</span></div>
+</div><div class="list">{trows}</div></main>"""
+    (DIST / "tutorials.html").write_text(page("LibTV tutorials — LibTV Cookbook", tbody,
+        "Scattered LibTV tutorials collected in one place, with platform, level and topic labels.", BASE + "/tutorials.html"), encoding="utf-8")
+
+    # Demos page
+    dcards = "".join(demo_card(d) for d in DEMOS)
+    dbody = f"""<main class="wrap"><div class="cat-head">
+  <div class="crumb"><a href="{BASE}/">Home</a> / Demos</div>
+  <h1>Good demos</h1><div class="meta">{len(DEMOS)} public works worth watching, with the reason they are useful · source-linked</div>
+</div><div class="grid" style="margin:22px 0 44px">{dcards}</div></main>"""
+    (DIST / "demos.html").write_text(page("LibTV demos — LibTV Cookbook", dbody,
+        "Public LibTV demos and case write-ups, with notes on what to learn from each.", BASE + "/demos.html"), encoding="utf-8")
+
+    # Import page
+    example = json.loads((ROOT / "import" / "examples" / "15s-product.json").read_text(encoding="utf-8"))
+    import_prompt = libtv_import.prompt(example)
+    ibody = f"""<main class="wrap"><div class="cat-head">
+  <div class="crumb"><a href="{BASE}/">Home</a> / Import</div>
+  <h1>Import a recipe</h1><div class="meta">One JSON file → a paste-ready prompt → nodes built by LibTV Agent or OpenClaw + libtv-skills</div>
+</div>
+<div class="note" style="margin:18px 0">There is no documented public “import canvas” API. Import here means a portable recipe that an agent or a human rebuilds in one pass. It is not a credential, a private API, or a browser script.</div>
+<h2>1. The recipe</h2>
+<pre class="pre">{esc(json.dumps(example, ensure_ascii=False, indent=2))}</pre>
+<h2>2. Generate the prompt</h2>
+<pre class="pre">python3 tools/libtv_import.py import/examples/15s-product.json --format prompt</pre>
+<h2>3. Paste into LibTV Agent</h2>
+<button class="btn primary" data-copy="import-prompt">Copy prompt</button>
+<pre class="pre" id="import-prompt">{esc(import_prompt)}</pre>
+<p class="host">The prompt stops after keyframes. Video credits require a human approval step.</p>
+</main>"""
+    (DIST / "import.html").write_text(page("Import — LibTV Cookbook", ibody,
+        "Turn a portable LibTV recipe into a paste-ready import prompt for LibTV Agent or OpenClaw.", BASE + "/import.html"), encoding="utf-8")
+
     for key, (name, zh, blurb, slug) in CATS.items():
         items = [e for e in ENTRIES if e["category"] == key]
         if not items:
@@ -176,7 +266,7 @@ def build():
         (DIST / "c" / f"{slug}.html").write_text(page(
             f"{name} — LibTV Cookbook", body, f"{len(items)} LibTV resources: {name}.", f"{BASE}/c/{slug}.html"), encoding="utf-8")
 
-    urls = [BASE + "/"] + [f"{BASE}/c/{CATS[k][3]}.html" for k in CATS if cat_counts[k]]
+    urls = [BASE + "/", BASE + "/tutorials.html", BASE + "/demos.html", BASE + "/import.html"] + [f"{BASE}/c/{CATS[k][3]}.html" for k in CATS if cat_counts[k]]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")

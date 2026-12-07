@@ -13,6 +13,24 @@ LibTV 是哩布哩布 AI（LiblibAI）的 AI 视频创作平台，核心是无�
 >
 > **目前没有 `hands-on` 配方。** 跑通后欢迎 PR，附版本、消耗积分和踩坑。
 
+## 收集什么
+
+- **教程**：来自 B站、知乎、公众号、博客与 CSDN，按平台、难度、主题标注。
+- **Demo**：值得看的公开作品，写清“看它学什么”。
+- **可导入配方**：一个 JSON 文件，生成可直接粘贴给 LibTV Agent 或 OpenClaw + `libtv-skills` 的导入提示词。
+
+不是又一个链接大全：教程写清覆盖范围，Demo 写清参考价值，配方能被重建。
+
+## 30 秒导入
+
+```bash
+python3 tools/libtv_import.py import/examples/15s-product.json --format prompt
+```
+
+把输出粘给 LibTV Agent（或 OpenClaw + 官方 Skill）。它会建好节点，并在花视频积分之前停下。
+
+[导入说明](./import/README.md) · [教程](https://dominic789654.github.io/libtv-cookbook/tutorials.html) · [Demo](https://dominic789654.github.io/libtv-cookbook/demos.html)
+
 ## 为什么做这个
 
 大多数 LibTV 教程停在“注册 → 点模板 → 生成”。真正难的是：

@@ -1,0 +1,59 @@
+{
+  "checked": "2026-12-08",
+  "items": [
+    {
+      "title": "25-second wuxia short",
+      "url": "https://view.inews.qq.com/a/20260319A05XAY00",
+      "source": "Tencent News",
+      "lang": "zh",
+      "what": "A 25-second wuxia-style short built from a reference still and one prompt.",
+      "why": "Shows a separate branch for a hard style jump and in-canvas trimming.",
+      "status": "source-linked"
+    },
+    {
+      "title": "《阿黄》— three people, one week, ~7,000 RMB",
+      "url": "https://zhuanlan.zhihu.com/p/2040029954524637162",
+      "source": "Zhihu / 短剧自习室",
+      "lang": "zh",
+      "what": "A realistic AI short that reached a million likes, made by a three-person team.",
+      "why": "A concrete team workflow: script/direction, generation, character design, review.",
+      "status": "source-linked"
+    },
+    {
+      "title": "Team-edition 30-second demo",
+      "url": "https://www.huasheng.ai/insights/wechat-2247490198-1",
+      "source": "花叔",
+      "lang": "zh",
+      "what": "Two people, three hours, a 30-second spot inside a shared team workspace.",
+      "why": "Shows shared credits, asset handover and review permissions in practice.",
+      "status": "source-linked"
+    },
+    {
+      "title": "Mobile demos: GTA II and a 10-second F1 shot",
+      "url": "https://www.geekpark.net/news/374751",
+      "source": "Geekpark",
+      "lang": "zh",
+      "what": "Two mobile-made clips: a template-swap meme and an F1 shot generated from one instruction.",
+      "why": "Shows what ‘lightweight’ actually means on a phone: templates + conversation.",
+      "status": "source-linked"
+    },
+    {
+      "title": "《青春电幻物语》— node-level craft",
+      "url": "https://www.163.com/dy/article/KODL1UVM0511N33R.html",
+      "source": "网易 / 硅星人",
+      "lang": "zh",
+      "what": "A Japanese-film-textured short with a dense node graph behind every shot.",
+      "why": "The clearest public example of ‘every shot was designed, not rolled’.",
+      "status": "source-linked"
+    },
+    {
+      "title": "MAGI-2 launch demo",
+      "url": "https://www.bilibili.com/video/BV1AR1wzVE8c",
+      "source": "Bilibili / LibTV",
+      "lang": "zh",
+      "what": "LibTV × SandAI launch video for the MAGI-2 model.",
+      "why": "A model-capability reference; useful when choosing a video model.",
+      "status": "source-linked"
+    }
+  ]
+}
