@@ -8,10 +8,19 @@
       "lang": "zh",
       "type": "video",
       "level": "intermediate",
-      "topics": ["full-pipeline", "storyboard", "voice", "edit"],
+      "topics": [
+        "full-pipeline",
+        "storyboard",
+        "voice",
+        "edit"
+      ],
       "desc": "End-to-end video walkthrough that combines LibTV with Doubao and Jianying: characters, storyboard, shots, voice and edit.",
       "desc_zh": "LibTV + 豆包 + 剪映的全链路视频教程：人设、分镜、渲染、配音与剪辑。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "bili-bv16m1jz5ei2",
+      "review_covers": "从人设、分镜到成片和配音的完整链路，同时演示豆包、剪映怎么接在 LibTV 前后。",
+      "review_for": "第一次想看到「一条片子从头到尾怎么做完」的人。",
+      "review_caveat": "跨三个工具，环节多；跟做前先留出整块时间，界面以录制时版本为准。"
     },
     {
       "title": "LibTV 保姆级教程：剧本 / 分镜 / 配音 / 剪辑全流程",
@@ -20,10 +29,19 @@
       "lang": "zh",
       "type": "video",
       "level": "beginner",
-      "topics": ["workflow", "storyboard", "voice", "edit"],
+      "topics": [
+        "workflow",
+        "storyboard",
+        "voice",
+        "edit"
+      ],
       "desc": "Long-form beginner walkthrough of the LibTV workflow, from script to a finished cut.",
       "desc_zh": "长篇保姆级教程：从剧本到成片的 LibTV 工作流。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "bili-bv1yqydz1eq2",
+      "review_covers": "单工具全流程：剧本 → 分镜 → 配音 → 剪辑，一步步跑通。",
+      "review_for": "刚注册、想先跑通一条完整链路的新手。",
+      "review_caveat": "视频较长，第一遍建议 1.5 倍速看结构，第二遍再跟着做。"
     },
     {
       "title": "LibTV 教程 02：人物三视图 + 场景资产",
@@ -32,10 +50,18 @@
       "lang": "zh",
       "type": "video",
       "level": "intermediate",
-      "topics": ["character-consistency", "assets", "storyboard"],
+      "topics": [
+        "character-consistency",
+        "assets",
+        "storyboard"
+      ],
       "desc": "Part 2 of a series: building character turnaround sheets and reusable scene assets in LibTV.",
       "desc_zh": "系列第 2 集：在 LibTV 里做人物三视图与可复用的场景资产。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "bili-bv1ksne6ietb",
+      "review_covers": "人物三视图与场景资产的建立、复用，解决跨镜头一致性。",
+      "review_for": "已经会连节点、但角色和场景总是对不上的人。",
+      "review_caveat": "这是系列第 2 集，最好先看第 1 集；后续更新以 UP 主为准。"
     },
     {
       "title": "实测 LibTV Agent：幻想动画、球队宣传片、短剧三组测试",
@@ -44,11 +70,20 @@
       "lang": "zh",
       "type": "article",
       "level": "advanced",
-      "topics": ["agent", "storyboard", "short-drama", "consistency"],
+      "topics": [
+        "agent",
+        "storyboard",
+        "short-drama",
+        "consistency"
+      ],
       "desc": "Three hands-on Agent tests: a fantasy animation from a reference clip, a team promo from stills, and a short drama from a full script.",
       "desc_zh": "三组 Agent 实测：参考片→幻想动画、人物素材→球队宣传片、完整剧本→短剧。",
       "link_status": 403,
-      "note": "403 to curl is anti-bot; opens in a browser."
+      "note": "403 to curl is anti-bot; opens in a browser.",
+      "slug": "zhihu-agent-three-tests",
+      "review_covers": "三组 Agent 实测：参考片→幻想动画、人物素材→球队宣传片、完整剧本→短剧。",
+      "review_for": "想知道 Agent 能接到什么程度、值不值得把流程交出去的人。",
+      "review_caveat": "知乎对 curl 返回 403，浏览器可正常打开；结论依赖当时的模型版本。"
     },
     {
       "title": "深度体验 LibTV Agent：忘记工具，进入创作心流",
@@ -57,11 +92,19 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["agent", "conversation", "workflow"],
+      "topics": [
+        "agent",
+        "conversation",
+        "workflow"
+      ],
       "desc": "A creator’s account of building shorts by talking to the Agent, including self-correction and style skills.",
       "desc_zh": "用对话与 Agent 共创短片的体验记录：自我纠错、风格 Skill 与工作流。",
       "link_status": 403,
-      "note": "403 to curl is anti-bot; opens in a browser."
+      "note": "403 to curl is anti-bot; opens in a browser.",
+      "slug": "zhihu-agent-flow",
+      "review_covers": "用对话和 Agent 共创短片，包含自我纠错和风格 Skill 的使用。",
+      "review_for": "不想手动连节点、更愿意「说需求」的创作者。",
+      "review_caveat": "体验向文章，不是 step-by-step；提示词需要自己补。"
     },
     {
       "title": "3 个人、7000 块，做出百万点赞爆款",
@@ -70,11 +113,20 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["team", "short-drama", "case-study", "cost"],
+      "topics": [
+        "team",
+        "short-drama",
+        "case-study",
+        "cost"
+      ],
       "desc": "Case study of a three-person AI short-drama team, including the team workspace, asset sharing, review permissions and cost.",
       "desc_zh": "三人 AI 短剧团队案例：团队空间、资产共享、审片权限与成本。",
       "link_status": 403,
-      "note": "403 to curl is anti-bot; opens in a browser."
+      "note": "403 to curl is anti-bot; opens in a browser.",
+      "slug": "zhihu-3p-team-case",
+      "review_covers": "三人团队的短剧案例：团队空间、资产共享、审片权限与成本结构。",
+      "review_for": "小团队或工作室，关心协作方式和单条成本的人。",
+      "review_caveat": "是案例复盘不是教程；成本数字会随套餐调整。"
     },
     {
       "title": "实测 LibTV 团队版：AI 视频的工作室时代",
@@ -83,10 +135,19 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["team", "collaboration", "cost", "case-study"],
+      "topics": [
+        "team",
+        "collaboration",
+        "cost",
+        "case-study"
+      ],
       "desc": "A team-edition walkthrough: shared credit pool, permissions, asset handover, and a 30-second demo made by two people in three hours.",
       "desc_zh": "团队版实测：共享积分池、权限、资产交接，以及两人三小时做出的 30 秒 demo。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "wechat-team-edition",
+      "review_covers": "团队版实测：共享积分池、权限、资产交接，两人三小时做出 30 秒 demo。",
+      "review_for": "在评估团队版值不值得买的人。",
+      "review_caveat": "发布于团队版早期，功能与价格以官方当前页面为准。"
     },
     {
       "title": "在手机上做 AI 视频：LibTV APP 实测",
@@ -95,10 +156,18 @@
       "lang": "zh",
       "type": "article",
       "level": "beginner",
-      "topics": ["mobile", "templates", "agent"],
+      "topics": [
+        "mobile",
+        "templates",
+        "agent"
+      ],
       "desc": "Mobile app review: chat-based creation, template swapping, and a 10-second F1 shot generated on a phone.",
       "desc_zh": "LibTV APP 实测：对话创作、模板替换、手机上生成 10 秒 F1 镜头。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "geekpark-app",
+      "review_covers": "手机端实测：对话创作、模板替换，在手机上生成 10 秒 F1 镜头。",
+      "review_for": "想在路上或手机上出片、没有桌面环境的人。",
+      "review_caveat": "手机端是桌面端的子集，复杂工作流仍要回桌面。"
     },
     {
       "title": "LibTV 实测：人 + Agent 双入口与精细化工具",
@@ -107,11 +176,20 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["agent", "lighting", "multi-angle", "grid"],
+      "topics": [
+        "agent",
+        "lighting",
+        "multi-angle",
+        "grid"
+      ],
       "desc": "Walkthrough of the human and Agent entry points, lighting/multi-angle tools and 9/25-grid storyboards.",
       "desc_zh": "人 + Agent 双入口实测：打光、多角度、九宫格/25 宫格分镜。",
       "link_status": 403,
-      "note": "403 to curl is anti-bot; opens in a browser."
+      "note": "403 to curl is anti-bot; opens in a browser.",
+      "slug": "netease-dual-entry",
+      "review_covers": "人 + Agent 双入口实测：打光、多角度、九宫格/25 宫格分镜。",
+      "review_for": "想先系统了解工具面、还没决定从哪入手的人。",
+      "review_caveat": "163 对 curl 返回 403；功能名称以当前版本为准。"
     },
     {
       "title": "LibTV 全流程：ERNIE 辅助脚本、分镜与工作流设计",
@@ -120,10 +198,19 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["script", "storyboard", "node-mapping", "prompt"],
+      "topics": [
+        "script",
+        "storyboard",
+        "node-mapping",
+        "prompt"
+      ],
       "desc": "Maps a storyboard table to LibTV node types, with copyable prompts and a node-connection table.",
       "desc_zh": "把分镜表映射到 LibTV 节点类型，附可复制 Prompt 与节点连接表。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "baidu-node-mapping",
+      "review_covers": "把分镜表映射到 LibTV 节点类型，附可复制 Prompt 和节点连接表。",
+      "review_for": "习惯先写分镜表、想把它翻译成节点图的人。",
+      "review_caveat": "文中的模型名是写作时版本，可能已更新。"
     },
     {
       "title": "LibTV + ERNIE：脚本、分镜、节点链路与 Agent 清单",
@@ -132,10 +219,19 @@
       "lang": "zh",
       "type": "article",
       "level": "advanced",
-      "topics": ["agent", "storyboard", "node-graph", "qc"],
+      "topics": [
+        "agent",
+        "storyboard",
+        "node-graph",
+        "qc"
+      ],
       "desc": "A 30-second case broken into six shots, with image/video prompts, an Agent task list and a QC checklist.",
       "desc_zh": "30 秒案例拆成 6 个镜头，附图像/视频提示词、Agent 任务清单与质检表。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "baidu-30s-case",
+      "review_covers": "30 秒案例拆成 6 个镜头，附图像/视频提示词、Agent 任务清单与质检表。",
+      "review_for": "想把「出片」变成可检查流程的人。",
+      "review_caveat": "偏方案模板，实际效果取决于素材和模型。"
     },
     {
       "title": "LibTV 2026 上手指南：从零基础到 Agent 自动化",
@@ -144,10 +240,19 @@
       "lang": "zh",
       "type": "article",
       "level": "beginner",
-      "topics": ["workflow", "agent", "case-study", "grid"],
+      "topics": [
+        "workflow",
+        "agent",
+        "case-study",
+        "grid"
+      ],
       "desc": "A long beginner guide with three cases (science explainer, emotional short, TVC) and an Agent automation section.",
       "desc_zh": "长篇入门指南：科普、情感短片、TVC 三个案例，以及 Agent 自动化。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "ccbaohe-guide",
+      "review_covers": "入门长文 + 科普、情感短片、TVC 三个案例 + Agent 自动化。",
+      "review_for": "想用一篇看完「LibTV 能做什么」的人。",
+      "review_caveat": "第三方博客，更新不一定及时。"
     },
     {
       "title": "LibTV 节点式工作流落地：从剧本到成片（开发者版）",
@@ -156,11 +261,20 @@
       "lang": "zh",
       "type": "article",
       "level": "advanced",
-      "topics": ["api", "openclaw", "workflow", "troubleshooting"],
+      "topics": [
+        "api",
+        "openclaw",
+        "workflow",
+        "troubleshooting"
+      ],
       "desc": "Developer-oriented pipeline with unified API keys, CLI/OpenClaw snippets and error troubleshooting.",
       "desc_zh": "开发者向流水线：统一 Key、CLI/OpenClaw 片段与报错排查。",
       "link_status": 521,
-      "note": "521 is CSDN anti-bot; opens in a browser."
+      "note": "521 is CSDN anti-bot; opens in a browser.",
+      "slug": "csdn-dev-pipeline",
+      "review_covers": "开发者向：统一 Key、CLI/OpenClaw 片段、常见报错排查。",
+      "review_for": "想用脚本或 Agent 批量跑、需要 API 视角的人。",
+      "review_caveat": "CSDN 反爬返回 521，浏览器可开；API 细节以官方 CLI 文档为准。"
     },
     {
       "title": "LibTV 实战避坑指南：稳定搭建七步法",
@@ -169,11 +283,18 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["troubleshooting", "workflow"],
+      "topics": [
+        "troubleshooting",
+        "workflow"
+      ],
       "desc": "Seven-step workflow with a focus on stability and common failure points.",
       "desc_zh": "七步法稳定搭建工作流，重点讲常见失败点。",
       "link_status": 521,
-      "note": "521 is CSDN anti-bot; opens in a browser."
+      "note": "521 is CSDN anti-bot; opens in a browser.",
+      "slug": "csdn-seven-steps",
+      "review_covers": "七步搭建法，重点讲稳定性与常见失败点。",
+      "review_for": "已经能跑通、但一改结构就崩的人。",
+      "review_caveat": "步骤是作者经验，版本差异以实际界面为准。"
     },
     {
       "title": "LibTV 工作流保姆级教程：剧本到成片的自动化",
@@ -182,11 +303,19 @@
       "lang": "zh",
       "type": "article",
       "level": "beginner",
-      "topics": ["workflow", "automation", "storyboard"],
+      "topics": [
+        "workflow",
+        "automation",
+        "storyboard"
+      ],
       "desc": "Beginner-to-automation walkthrough with a full case and troubleshooting section.",
       "desc_zh": "从入门到自动化的保姆级教程，含完整案例与排查。",
       "link_status": 521,
-      "note": "521 is CSDN anti-bot; opens in a browser."
+      "note": "521 is CSDN anti-bot; opens in a browser.",
+      "slug": "csdn-automation",
+      "review_covers": "从入门到自动化的保姆级教程，含完整案例与排查。",
+      "review_for": "想让流程跑起来后自动批量出片的人。",
+      "review_caveat": "自动化前务必在关键帧停下核对，避免直接烧视频积分。"
     },
     {
       "title": "LibTV 完整教程：从零搭建视频生成工作流",
@@ -195,11 +324,19 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["workflow", "pipeline", "engineering"],
+      "topics": [
+        "workflow",
+        "pipeline",
+        "engineering"
+      ],
       "desc": "Treats LibTV as a production line: concepts, environment, workflow decomposition and best practices.",
       "desc_zh": "把 LibTV 当生产线：概念、环境、工作流拆解与最佳实践。",
       "link_status": 521,
-      "note": "521 is CSDN anti-bot; opens in a browser."
+      "note": "521 is CSDN anti-bot; opens in a browser.",
+      "slug": "csdn-production-line",
+      "review_covers": "把 LibTV 当生产线：概念、环境、工作流拆解与最佳实践。",
+      "review_for": "工程背景、想把 LibTV 当生产系统设计的人。",
+      "review_caveat": "偏方法论，具体节点名可能随版本变化。"
     },
     {
       "title": "LibTV 保姆级 7 步：无限画布与节点工作流",
@@ -208,10 +345,18 @@
       "lang": "zh",
       "type": "guide",
       "level": "beginner",
-      "topics": ["canvas", "nodes", "first-film"],
+      "topics": [
+        "canvas",
+        "nodes",
+        "first-film"
+      ],
       "desc": "Third-party 7-step guide: register, read the canvas, run a template, make a 15-second film. Unofficial.",
       "desc_zh": "第三方 7 步指南：注册、认识画布、跑模板、做 15 秒片子。非官方。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "libtvai-7steps",
+      "review_covers": "注册 → 认识画布 → 跑模板 → 做出第一条 15 秒片子。",
+      "review_for": "完全零基础、想 30 分钟先上手的人。",
+      "review_caveat": "第三方站，非官方；跑通后建议回官方文档核对版本。"
     },
     {
       "title": "AIHub：LibTV 功能与工具清单",
@@ -220,10 +365,18 @@
       "lang": "zh",
       "type": "reference",
       "level": "beginner",
-      "topics": ["features", "models", "tools"],
+      "topics": [
+        "features",
+        "models",
+        "tools"
+      ],
       "desc": "Feature inventory: node types, slash-grid tools, image/video tool sets, model coverage and the agent skill.",
       "desc_zh": "功能清单：节点类型、斜杠宫格、图像/视频工具、模型覆盖与 Agent Skill。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "aihub-inventory",
+      "review_covers": "功能清单：节点类型、宫格、图像/视频工具、模型覆盖与 Agent Skill。",
+      "review_for": "查「有没有某个能力」时当索引用的人。",
+      "review_caveat": "清单会滞后于产品更新，以官方为准。"
     },
     {
       "title": "腾讯新闻：Liblib 发布 LibTV 深度实测",
@@ -232,10 +385,18 @@
       "lang": "zh",
       "type": "article",
       "level": "intermediate",
-      "topics": ["case-study", "workflow", "models"],
+      "topics": [
+        "case-study",
+        "workflow",
+        "models"
+      ],
       "desc": "Launch-day hands-on: a 25-second wuxia short, model choices, grid tools and in-canvas trimming.",
       "desc_zh": "上线首日实测：25 秒武侠短片、模型选择、宫格工具与画布内剪辑。",
-      "link_status": 200
+      "link_status": 200,
+      "slug": "qq-wuxia-25s",
+      "review_covers": "上线首日实测：25 秒武侠短片、模型选择、宫格工具、画布内剪辑。",
+      "review_for": "想看一个完整成片案例和当时能力边界的人。",
+      "review_caveat": "2026-03 上线首日的内容，功能已多次更新，仅作历史参照。"
     }
   ]
 }
