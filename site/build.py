@@ -2,7 +2,9 @@
 """Render the LibTV Cookbook static site from data/ into site/dist."""
 import html
 import json
+import os
 import pathlib
+from urllib.parse import quote
 import shutil
 import sys
 
@@ -14,6 +16,7 @@ ENTRIES = json.loads((ROOT / "data" / "entries.json").read_text(encoding="utf-8"
 WORKFLOWS = json.loads((ROOT / "data" / "workflows.json").read_text(encoding="utf-8"))["workflows"]
 TUTORIALS = json.loads((ROOT / "data" / "tutorials.json").read_text(encoding="utf-8"))["items"]
 DEMOS = json.loads((ROOT / "data" / "demos.json").read_text(encoding="utf-8"))["items"]
+ANALYTICS = os.environ.get("GOATCOUNTER_CODE", "").strip()
 
 BASE = "https://dominic789654.github.io/libtv-cookbook"
 REPO = "https://github.com/Dominic789654/libtv-cookbook"
@@ -39,7 +42,7 @@ def esc(s):
     return html.escape(str(s or ""), quote=True)
 
 
-def page(title, body, desc, canonical):
+def page(title, body, desc, canonical, extra_head=""):
     return f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
@@ -49,6 +52,7 @@ def page(title, body, desc, canonical):
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="{BASE}/assets/logo.svg">
 <link rel="stylesheet" href="{BASE}/assets/style.css">
+{extra_head}
 </head><body>
 <header class="top"><div class="wrap">
   <a class="brand" href="{BASE}/"><img src="{BASE}/assets/logo.svg" alt=""> LibTV Cookbook</a>
@@ -70,6 +74,7 @@ def page(title, body, desc, canonical):
 </div></footer>
 <div id="results"><div class="box"><div class="hd"><input id="q" placeholder="Search recipes and resources…" autocomplete="off"><button class="btn" onclick="document.getElementById('results').classList.remove('on')">Esc</button></div><div class="out" id="out"></div></div></div>
 <script src="{BASE}/assets/app.js"></script>
+{f'<script data-goatcounter="https://{ANALYTICS}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if ANALYTICS else ''}
 </body></html>"""
 
 
@@ -81,7 +86,7 @@ def workflow_card(w):
 
 
 def tutorial_card(t):
-    return (f'<a class="card" href="{esc(t["url"])}" target="_blank" rel="noopener">'
+    return (f'<a class="card" href="{BASE}/t/{esc(t["slug"])}.html">'
             f'<span class="n">{esc(t["title"])}</span>'
             f'<span class="meta">{esc(t["platform"])} · {esc(t["type"])} · {esc(t["level"])}</span>'
             f'<span class="zh">{esc(t.get("desc_zh", ""))}</span></a>')
@@ -130,7 +135,7 @@ def build():
         search.append([f'Recipe {w["n"]}: {w["title"]}', f'{REPO}/blob/main/{w["file"]}',
                        w["goal"], "Recipe", (w["title"] + " " + w["goal"]).lower()])
     for t in TUTORIALS:
-        search.append([t["title"], t["url"], t["desc"][:160], f'Tutorial · {t["platform"]}',
+        search.append([t["title"], f'{BASE}/t/{t["slug"]}.html', t["desc"][:160], f'Tutorial · {t["platform"]}',
                        (t["title"] + " " + t["desc"] + " " + t.get("desc_zh", "") + " " + " ".join(t.get("topics", []))).lower()])
     for d in DEMOS:
         search.append([d["title"], d["url"], d["what"][:160], 'Demo · ' + d["source"],
@@ -212,7 +217,7 @@ def build():
     trows = "".join(
         f'<div class="entry trow" data-platform="{esc(t["platform"])}" data-level="{esc(t["level"])}" '
         f'data-text="{(t["title"] + " " + t["desc"] + " " + t.get("desc_zh", "") + " " + " ".join(t.get("topics", []))).lower()}">'
-        f'<div class="row"><a class="name" href="{esc(t["url"])}" target="_blank" rel="noopener">{esc(t["title"])}</a>'
+        f'<div class="row"><a class="name" href="{BASE}/t/{esc(t["slug"])}.html">{esc(t["title"])}</a>'
         f'<span class="status community">{esc(t["platform"])}</span>'
         f'<span class="host">{esc(t["type"])} · {esc(t["level"])}</span></div>'
         f'<p>{esc(t["desc"])}</p><p class="zh">{esc(t.get("desc_zh", ""))}</p></div>'
@@ -220,7 +225,7 @@ def build():
     tbody = f"""<main class="wrap"><div class="cat-head">
   <div class="crumb"><a href="{BASE}/">Home</a> / Tutorials</div>
   <h1>Tutorials</h1><div class="meta">{len(TUTORIALS)} links from Bilibili, Zhihu, WeChat, blogs and CSDN · checked 2026-12-08</div>
-  <div class="tools"><input class="filter" id="tfilter" placeholder="Filter by topic, platform, level…"><span class="host"><b id="tshown">{len(TUTORIALS)}</b> shown</span></div>
+  <div class="tools"><input class="filter" id="tfilter" placeholder="Filter by topic, platform, level…"><span class="host"><b id="tshown">{len(TUTORIALS)}</b> shown</span><a class="btn ghost" href="{REPO}/issues/new?template=recipe.yml&title=收录一条新教程">提交教程</a></div><p class="host">每条都有站内摘要页（讲什么 / 适合谁 / 坑在哪），原文链接仍在作者那边。</p>
 </div><div class="list">{trows}</div></main>"""
     (DIST / "tutorials.html").write_text(page("LibTV tutorials — LibTV Cookbook", tbody,
         "Scattered LibTV tutorials collected in one place, with platform, level and topic labels.", BASE + "/tutorials.html"), encoding="utf-8")
@@ -254,6 +259,53 @@ def build():
     (DIST / "import.html").write_text(page("Import — LibTV Cookbook", ibody,
         "Turn a portable LibTV recipe into a paste-ready import prompt for LibTV Agent or OpenClaw.", BASE + "/import.html"), encoding="utf-8")
 
+    # Tutorial detail pages: one landing page per tutorial, so the site keeps
+    # the long-tail search intent instead of handing it to the source site.
+    for t in TUTORIALS:
+        topics = "".join(f'<span class="chip">{esc(x)}</span>' for x in t.get("topics", []))
+        note = ""
+        if t.get("link_status") not in (200, None):
+            note = (f'<p class="host">原文站对脚本返回 {esc(t["link_status"])}，属反爬限制；'
+                    '浏览器可以正常打开。</p>')
+        related = "".join(
+            f'<a class="card recipe" href="{REPO}/blob/main/{w["file"]}" target="_blank" rel="noopener">'
+            f'<span class="num">RECIPE {w["n"]}</span><span class="n">{esc(w["title"])}</span>'
+            f'<span class="meta">{esc(w["goal"])}</span></a>'
+            for w in WORKFLOWS[:3])
+        ld = json.dumps({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": t["title"],
+            "inLanguage": "zh-CN",
+            "dateModified": "2026-12-08",
+            "isPartOf": {"@type": "WebSite", "name": "LibTV Cookbook", "url": BASE + "/"},
+            "about": ["LibTV", "AI video", "node workflow"],
+            "citation": t["url"],
+        }, ensure_ascii=False)
+        tbody = f"""<main class="wrap"><div class="cat-head">
+  <div class="crumb"><a href="{BASE}/">Home</a> / <a href="{BASE}/tutorials.html">Tutorials</a> / {esc(t["title"])}</div>
+  <h1>{esc(t["title"])}</h1>
+  <div class="meta">{esc(t["platform"])} · {esc(t["type"])} · {esc(t["level"])} · 收录于 2026-12-08</div>
+</div>
+<div class="review">
+  <div><b>讲什么</b><p>{esc(t.get("review_covers", ""))}</p></div>
+  <div><b>适合谁</b><p>{esc(t.get("review_for", ""))}</p></div>
+  <div><b>坑在哪</b><p>{esc(t.get("review_caveat", ""))}</p></div>
+</div>
+<div class="topics">{topics}</div>
+<p><a class="btn primary" href="{esc(t["url"])}" target="_blank" rel="noopener">看原文 →</a>
+<a class="btn ghost" href="{REPO}/issues/new?template=recipe.yml&title={quote("教程补充与纠错：" + t["title"])}">补充 / 纠错</a></p>
+{note}
+<h2>配套的可导入配方</h2><div class="grid">{related}</div>
+<p class="host">收录不等于实测。状态 source-checked：基于公开内容整理，未由本项目独立复现。</p>
+</main>"""
+        (DIST / "t").mkdir(exist_ok=True)
+        (DIST / "t" / f'{t["slug"]}.html').write_text(page(
+            f'{t["title"]} — LibTV Cookbook', tbody,
+            (t.get("review_covers") or t.get("desc_zh") or t["desc"])[:150],
+            f'{BASE}/t/{t["slug"]}.html',
+            extra_head=f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
+
     for key, (name, zh, blurb, slug) in CATS.items():
         items = [e for e in ENTRIES if e["category"] == key]
         if not items:
@@ -266,7 +318,7 @@ def build():
         (DIST / "c" / f"{slug}.html").write_text(page(
             f"{name} — LibTV Cookbook", body, f"{len(items)} LibTV resources: {name}.", f"{BASE}/c/{slug}.html"), encoding="utf-8")
 
-    urls = [BASE + "/", BASE + "/tutorials.html", BASE + "/demos.html", BASE + "/import.html"] + [f"{BASE}/c/{CATS[k][3]}.html" for k in CATS if cat_counts[k]]
+    urls = [BASE + "/", BASE + "/tutorials.html", BASE + "/demos.html", BASE + "/import.html"] + [f"{BASE}/t/{t['slug']}.html" for t in TUTORIALS] + [f"{BASE}/c/{CATS[k][3]}.html" for k in CATS if cat_counts[k]]
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
