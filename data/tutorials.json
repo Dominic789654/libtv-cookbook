@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08",
+  "checked": "2026-12-14",
   "items": [
     {
       "title": "LibTV + 豆包 + 剪映：剧本人设 → 分镜渲染 → 成片 → 配音剪辑",
@@ -397,6 +397,223 @@
       "review_covers": "上线首日实测：25 秒武侠短片、模型选择、宫格工具、画布内剪辑。",
       "review_for": "想看一个完整成片案例和当时能力边界的人。",
       "review_caveat": "2026-03 上线首日的内容，功能已多次更新，仅作历史参照。"
+    },
+    {
+      "title": "《持械入宋》同款：LibTV + Seedance 2.5 Flash 拍一集穿越短剧",
+      "url": "https://zhuanlan.zhihu.com/p/2104863569598747050",
+      "platform": "zhihu",
+      "lang": "zh",
+      "type": "article",
+      "level": "intermediate",
+      "topics": [
+        "full-pipeline",
+        "short-drama",
+        "script",
+        "storyboard",
+        "cost"
+      ],
+      "desc": "A walkthrough of making a time-travel short drama with LibTV's script presets plus Seedance 2.5 Flash, finished with a 4K upscale pass.",
+      "desc_zh": "从剧本设定器到人物场景、分镜与成片，先用 Seedance 2.5 Flash 控预算，最后再做 4K 增强的穿越短剧全流程。",
+      "link_status": 403,
+      "slug": "zhihu-seedance25-shortdrama",
+      "review_covers": "从 LibTV「剧本原创」的剧本设定器起手，把大纲、人物小传、场景道具做到分镜和成片，并演示先用 Seedance 2.5 Flash 出镜头、剪完再做 4K 增强的省钱打法。",
+      "review_for": "想做第一集 AI 穿越/古装短剧、又怕积分烧太快的人。",
+      "review_caveat": "成片依赖剧本设定器的产出和模型版本，界面与价格以发布时为准；4K 增强是额外一步，别指望一次生成就到位。"
+    },
+    {
+      "title": "小白视角：用 Codex + LibTV 插件做一集 AI 穿越短剧",
+      "url": "https://zhuanlan.zhihu.com/p/2108121734553650548",
+      "platform": "zhihu",
+      "lang": "zh",
+      "type": "article",
+      "level": "beginner",
+      "topics": [
+        "agent",
+        "full-pipeline",
+        "short-drama",
+        "storyboard",
+        "edit"
+      ],
+      "desc": "A beginner's log of producing one short-drama episode through LibTV's MCP plugin inside Codex, with the five-step pipeline and the pitfalls hit on the way.",
+      "desc_zh": "以纯小白视角记录用 Codex 调 LibTV 插件做一集短剧：写剧本、拆分镜、备资产、分段生成、剪辑，附踩坑。",
+      "link_status": 403,
+      "slug": "zhihu-codex-libtv-shortdrama",
+      "review_covers": "先讲清「写剧本→拆分镜→备人物场景道具→分段生成→剪辑」五步，再写每一步在 Codex 里怎么让插件代劳、哪里必须人工补设定。",
+      "review_for": "装了 Agent 但还没跑通过一条完整片子、想先照抄流程的人。",
+      "review_caveat": "依赖 Codex 与 LibTV 插件版本，插件入口和授权步骤会变；文中是一集个人经验，不是可批量复制的产线。"
+    },
+    {
+      "title": "LibTV 桌面端实测：NAS 直连、Computer Use 与本机跑 H3",
+      "url": "https://juejin.cn/post/7715272637536174131",
+      "platform": "juejin",
+      "lang": "zh",
+      "type": "post",
+      "level": "advanced",
+      "topics": [
+        "features",
+        "cost",
+        "team",
+        "workflow",
+        "tools"
+      ],
+      "desc": "Hands-on review of LibTV Desktop: mounting local and NAS assets, Computer Use control, and running MiniMax H3 locally to cut credit costs.",
+      "desc_zh": "实测 LibTV 桌面端三项能力：本地与 NAS 素材直连、Computer Use 操作、以及本地部署 MiniMax H3 省积分。",
+      "link_status": 200,
+      "slug": "juejin-libtv-desktop-h3",
+      "review_covers": "分别测了桌面端的本地/NAS 目录挂载、Agent 勾选 Computer Use 操作本机、以及模型管理里装 MiniMax H3 轻量版或满血版后在本机出片。",
+      "review_for": "素材量大、节点上千，或想把高频试稿成本压到本机显卡上的工作室。",
+      "review_caveat": "本地跑 H3 要按显存选量化版本，安装过程不能关客户端；Computer Use 在 macOS 要先给屏幕录制与辅助功能授权。"
+    },
+    {
+      "title": "WorkBuddy + LibTV CLI：一句话出片的三个场景",
+      "url": "https://juejin.cn/post/7669268061262921791",
+      "platform": "juejin",
+      "lang": "zh",
+      "type": "guide",
+      "level": "intermediate",
+      "topics": [
+        "agent",
+        "api",
+        "automation",
+        "workflow",
+        "troubleshooting"
+      ],
+      "desc": "How to wire LibTV CLI into WorkBuddy and drive it by prompt: install, login, model-permission traps, then three concrete scenarios.",
+      "desc_zh": "把 LibTV CLI 接进 WorkBuddy 的实操：安装、登录回调坑、模型权限排查，再跑一句话出片、产品图动起来等三个场景。",
+      "link_status": 200,
+      "slug": "juejin-workbuddy-libtv-cli",
+      "review_covers": "从 CLI 安装、`libtv login web` 回调卡住时改用 `LIBTV_TOKEN`，到先用 `model search` 看清哪些模型非 VIP 可用，再给三个可复制的提示词场景。",
+      "review_for": "已经在用 WorkBuddy 或别的 Agent、想把「做视频」变成一句话任务的人。",
+      "review_caveat": "Windows PowerShell 装完必须重开终端刷新 PATH；模型权限随会员等级变化，照抄模型名可能被拒。"
+    },
+    {
+      "title": "用 WorkBuddy 连接器调 LibTV：从素材文件夹到成片",
+      "url": "https://juejin.cn/post/7703160805433917455",
+      "platform": "juejin",
+      "lang": "zh",
+      "type": "guide",
+      "level": "beginner",
+      "topics": [
+        "agent",
+        "automation",
+        "workflow",
+        "assets"
+      ],
+      "desc": "A two-step setup for the LibTV connector in WorkBuddy that turns a local footage folder into an event vlog and a product spot.",
+      "desc_zh": "在 WorkBuddy「专家-技能-连接器」里接上 LibTV，用本地素材文件夹当上下文，直接产出活动 Vlog 与产品宣传片。",
+      "link_status": 200,
+      "slug": "juejin-workbuddy-connector",
+      "review_covers": "两步配置（连接器里搜 LibTV → 授权 → 新建任务时挂上连接器），再演示拿几 GB 展会素材出 Vlog、拿产品图出 TVC 两种用法。",
+      "review_for": "素材已经在本地、不想再往平台一个个上传的运营和内容团队。",
+      "review_caveat": "同一篇内容在知乎也发过，链接以本文为准；文中「3 块钱做品牌片」是促销期价格，别当长期成本。"
+    },
+    {
+      "title": "MV from 0-1 with LibTV：分镜、锁脸、4K 与唇形同步",
+      "url": "https://www.youtube.com/watch?v=9BAx15B-IYM",
+      "platform": "youtube",
+      "lang": "en",
+      "type": "video",
+      "level": "intermediate",
+      "topics": [
+        "full-pipeline",
+        "character-consistency",
+        "voice",
+        "edit"
+      ],
+      "desc": "A single-prompt-to-MV walkthrough covering storyboards, face-lock consistency, 4K upscaling, lip sync and export settings.",
+      "desc_zh": "从一句提示词到 MV 成片：分镜、face-lock 锁脸、4K 放大、唇形同步与导出设置。",
+      "link_status": 0,
+      "slug": "yt-9bax15b-iym",
+      "review_covers": "把一支 MV 的提示词、分镜排序、锁脸、4K plate 放大、对嘴和导出参数串成一条可跟做的链路。",
+      "review_for": "会剪片、想用 LibTV 出 MV 或音乐类短片的人。",
+      "review_caveat": "英文标题但作者是中文创作者，讲解节奏偏快；渲染耗时和「省 40%」的说法是他自己的环境，别照搬参数。"
+    },
+    {
+      "title": "LibTV 上架 Skill 后：让 OpenClaw 装好就自动做片",
+      "url": "https://www.bilibili.com/opus/1181328912244801538",
+      "platform": "bilibili",
+      "lang": "zh",
+      "type": "post",
+      "level": "intermediate",
+      "topics": [
+        "agent",
+        "openclaw",
+        "automation",
+        "features"
+      ],
+      "desc": "A post on installing the LibTV skill for OpenClaw, getting an API key, and letting the agent drive the canvas from script to final cut.",
+      "desc_zh": "讲 LibTV Skill 怎么装进 OpenClaw、申请 API key，再由 Agent 自己建画布跑到成片，并盘了九宫格、25 宫格等快捷指令。",
+      "link_status": 200,
+      "slug": "bili-opus-libtv-skill",
+      "review_covers": "从「帮我安装 LibTV skill」两句话开始，到申请 key、Agent 自建画布出片，顺带列了 `/` 快捷指令里的 9 宫格、25 宫格、角色三视图。",
+      "review_for": "想先看 Agent 全自动能到什么程度、再决定要不要手动搭画布的人。",
+      "review_caveat": "动态区文章替代不了官方文档，Skill 版本与 key 入口在快速迭代；演示成片不代表每条 prompt 都能复现。"
+    },
+    {
+      "title": "LibTV 无限画布零基础入门：节点与连线逻辑（1 小时）",
+      "url": "https://www.bilibili.com/video/BV1supv6YEpD",
+      "platform": "bilibili",
+      "lang": "zh",
+      "type": "video",
+      "level": "beginner",
+      "topics": [
+        "canvas",
+        "nodes",
+        "prompt",
+        "workflow",
+        "first-film"
+      ],
+      "desc": "A one-hour beginner walkthrough of the infinite canvas: text, image and video nodes, how connections carry prompts, and a first short piece.",
+      "desc_zh": "一小时讲透无限画布的文本、图片、视频节点，连线与提示词传递逻辑，并带做第一条短片。",
+      "link_status": 412,
+      "slug": "bili-bv1supv6yepd",
+      "review_covers": "从空白画布开始认五类节点，讲上游输出怎么变成下游输入，再跑一条完整短流程收尾。",
+      "review_for": "完全没碰过节点式工具、需要先把画布逻辑理顺的新手。",
+      "review_caveat": "时长近 100 分钟，建议按节点类型跳看；界面以录制版本为准，快捷键可能已变。"
+    },
+    {
+      "title": "LibTV 全攻略：从 0 到 1 搭一条 AI 视频工作流",
+      "url": "https://blog.csdn.net/weixin_49880752/article/details/160355493",
+      "platform": "csdn",
+      "lang": "zh",
+      "type": "article",
+      "level": "beginner",
+      "topics": [
+        "canvas",
+        "workflow",
+        "edit",
+        "voice",
+        "tools"
+      ],
+      "desc": "A long-form manual that builds a 30-second product film on the canvas, then covers image/video/audio toolbars, shortcuts and FAQ.",
+      "desc_zh": "以 30 秒产品宣传片为例从零搭画布，再拆生图、视频、音频工具条，打组复用与常见问题。",
+      "link_status": 200,
+      "slug": "csdn-libtv-full-guide",
+      "review_covers": "先给 30 秒产品片的完整实例（含 Ctrl+G 打组、时间轴快捷键、配音与 BGM 模型），再补积分查看、创建模板、真人素材审核等 FAQ。",
+      "review_for": "想要一份能边看边点的中文长文手册、而不是看视频的人。",
+      "review_caveat": "CSDN 上同名文章有搬运版本，认这个作者页；文中模型名与价格会随平台调整。"
+    },
+    {
+      "title": "LibTV 无限画布保姆级教程：五类节点与脚本节点",
+      "url": "https://x.com/YangGuangAI/article/2034973086769139721",
+      "platform": "x",
+      "lang": "zh",
+      "type": "article",
+      "level": "beginner",
+      "topics": [
+        "canvas",
+        "nodes",
+        "storyboard",
+        "script",
+        "workflow"
+      ],
+      "desc": "An X long-form tutorial on the five canvas nodes, slash shortcuts, the image toolbox and a script-node path from script to storyboard video.",
+      "desc_zh": "X 长文教程：五类基础节点、Slash 快捷指令、图像工具箱，以及脚本节点从剧本到分镜视频的进阶玩法。",
+      "link_status": 0,
+      "slug": "x-libtv-canvas-guide",
+      "review_covers": "按「单节点→连线→脚本节点→工具箱」四步走，把五大节点、`/` 快捷生成、打光与焦点编辑、批量图转视频讲了一遍。",
+      "review_for": "习惯读图文、想快速建立画布全貌再动手的人。",
+      "review_caveat": "X 文章对未登录访问不友好，可能需要先登录；配图多、文字步骤偏简，关键参数仍要回平台确认。"
     }
   ]
 }
